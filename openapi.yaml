@@ -1,0 +1,168 @@
+openapi: 3.0.4
+info:
+  title: Funding Rounds
+  description: >-
+    Funding Rounds returns the SEC Form D notices that private companies and
+    funds file when they raise money under Regulation D: offering size, amount
+    sold, amount remaining, number of investors, minimum investment, securities
+    offered, exemptions claimed, industry and date of first sale, with the
+    issuer's address and filing history. Search by company name or look up by
+    SEC CIK.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/fundingrounds:
+    get:
+      summary: Funding Rounds
+      description: Get an issuer's details and its Form D filings, newest first.
+      operationId: fundingrounds
+      parameters:
+        - name: cik
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            The issuer's SEC Central Index Key, with or without leading zeros.
+            Find it with the name search.
+          example: '1570843'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  cik: 1570843
+                  name: Greenbriar Sustainable Living Inc.
+                  previousNames:
+                    - Greenbriar Capital Corp.
+                  entityType: Corporation
+                  jurisdictionOfIncorporation: BRITISH COLUMBIA, CANADA
+                  yearOfIncorporation: null
+                  incorporatedWithinFiveYears: false
+                  address:
+                    street1: 632 FOSTER AVENUE
+                    street2: null
+                    city: COQUITLAM
+                    stateOrCountry: A1
+                    stateOrCountryName: BRITISH COLUMBIA, CANADA
+                    zipCode: V3J 2L7
+                  phone: 949-903-5906
+                  industryGroup: Other Real Estate
+                  filingCount: 8
+                  firstFilingDate: '2013-03-01'
+                  latestFilingDate: '2024-01-18'
+                  filings:
+                    - accessionNumber: 0001183740-24-000007
+                      filingDate: '2024-01-18'
+                      formType: D
+                      isAmendment: false
+                      previousAccessionNumber: null
+                      industryGroup: Other Real Estate
+                      investmentFundType: null
+                      revenueRange: Decline to Disclose
+                      netAssetValueRange: null
+                      securitiesOffered:
+                        - equity
+                        - debt
+                        - optionWarrant
+                        - securityToBeAcquired
+                        - other
+                      otherSecurityDescription: >-
+                        "Unit, consisted of US$3M unsecured convertible
+                        debenture (""Debenture"") at interest of 12%/annum,
+                        convertible into common shares at C$1.25/share on or
+                        before maturity on Jan 11, 2027 and 900,000 share
+                        purchase warrants (""Warrants"")."
+                      federalExemptions:
+                        - 06b
+                      dateOfFirstSale: '2024-01-11'
+                      firstSaleYetToOccur: false
+                      moreThanOneYear: true
+                      isBusinessCombination: false
+                      totalOfferingAmount: 3864000
+                      offeringAmountIndefinite: false
+                      totalAmountSold: 3000000
+                      totalRemaining: 864000
+                      minimumInvestment: 0
+                      investorCount: 1
+                      hasNonAccreditedInvestors: false
+                      nonAccreditedInvestorCount: null
+                      salesCommissions: 0
+                      findersFees: 0
+                      grossProceedsToInsiders: 0
+                      relatedPersons:
+                        - name: J. Michael Boyd
+                          relationships:
+                            - Director
+                          clarification: null
+                        - name: Christopher M. Harvey
+                          relationships:
+                            - Director
+                          clarification: null
+                        - name: Jeffrey J. Ciachurski
+                          relationships:
+                            - Executive Officer
+                            - Director
+                          clarification: CEO
+                        - name: Anthony J. Balic
+                          relationships:
+                            - Executive Officer
+                          clarification: CFO
+                        - name: Clifford M. Webb
+                          relationships:
+                            - Executive Officer
+                            - Director
+                          clarification: President
+                        - name: Daniel M. Kunz
+                          relationships:
+                            - Executive Officer
+                            - Director
+                          clarification: Chairman
+                        - name: William J. Sutherland
+                          relationships:
+                            - Director
+                          clarification: null
+                      salesRecipients: []
+                      coIssuers: []
+                      filingUrl: https://www.sec.gov/Archives/edgar/data/1570843/000118374024000007/
+                  filingsReturned: 1
+                  dataThrough: '2026-09-30'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
